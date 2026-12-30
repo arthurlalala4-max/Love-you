@@ -1,104 +1,112 @@
-DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Я тебе люблю ❤️</title>
+<title>Моє зізнання</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;height:100vh;overflow:hidden;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- background:radial-gradient(circle,#68234f,#21102d,#080812);
- color:white;font-family:Arial;text-align:center;
+* {
+  box-sizing: border-box;
 }
-.heart{
- font-size:155px;
- animation:beat 1s infinite;
- filter:drop-shadow(0 0 30px #ff3980);
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #68234f, #21102d, #080812);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
 }
-h1{font-size:32px}
-#phrase{font-size:25px;color:#ffc5dc;min-height:65px}
-button{
- border:0;border-radius:30px;padding:15px 28px;
- background:#ff397f;color:white;font-size:18px;
- margin-top:20px;
+
+.heart {
+  font-size: 130px;
+  animation: beat 1s infinite;
+  filter: drop-shadow(0 0 30px #ff3980);
 }
-@keyframes beat{
- 0%,100%{transform:scale(1)}
- 50%{transform:scale(1.17)}
+
+h1 {
+  font-size: 32px;
 }
-.float{
- position:absolute;bottom:-30px;
- color:#ff8ab5;animation:rise 7s linear infinite;
+
+p {
+  font-size: 20px;
+  color: #ffc5dc;
+  max-width: 320px;
 }
-@keyframes rise{
- to{transform:translateY(-110vh);opacity:0}
+
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 17px 25px;
+  background: #ff397f;
+  color: white;
+  font-size: 18px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.17); }
+}
+
+.float {
+  position: absolute;
+  bottom: -30px;
+  color: #ff8ab5;
+  animation: rise 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <div class="heart">❤️</div>
-<h1>Для тебе</h1>
-<div id="phrase">Я тебе люблю</div>
-<button onclick="startLove()">Почуй моє зізнання ❤️</button>
+
+<h1>Моє зізнання</h1>
+
+<p>Я хочу, щоб ти почула моє зізнання...</p>
+
+<p>У мене є для тебе особлива пісня.</p>
+
+<button onclick="openSong()">
+Послухати мою пісню ❤️
+</button>
 
 <script>
-const words=[
-["Я тебе люблю","uk-UA"],
-["I love you","en-US"],
-["Je t’aime","fr-FR"],
-["Te amo","es-ES"],
-["Ti amo","it-IT"],
-["Ich liebe dich","de-DE"],
-["Eu te amo","pt-PT"],
-["愛してる","ja-JP"],
-["사랑해","ko-KR"],
-["我爱你","zh-CN"],
-["Kocham cię","pl-PL"],
-["Seni seviyorum","tr-TR"],
-["Te iubesc","ro-RO"],
-["Я тебя люблю","ru-RU"],
-["أحبك","ar-SA"]
-];
-
-let index=0;
-let timer=null;
-
-function speak(text,lang){
- const msg=new SpeechSynthesisUtterance(text);
- msg.lang=lang;
- msg.rate=0.85;
- msg.pitch=0.85;
- speechSynthesis.speak(msg);
+function openSong() {
+  window.open(
+    "https://suno.com/s/TZTVZDapH6V5kzgA",
+    "_blank"
+  );
 }
 
-function startLove(){
- if(timer) clearInterval(timer);
- speechSynthesis.cancel();
- index=0;
-
- function next(){
-  speechSynthesis.cancel();
-  document.getElementById("phrase").textContent=words[index][0];
-  speak(words[index][0],words[index][1]);
-  index=(index+1)%words.length;
- }
- next();
- timer=setInterval(next,3500);
-}
-
-for(let i=0;i<20;i++){
- const h=document.createElement("div");
- h.className="float";
- h.textContent="♥";
- h.style.left=Math.random()*100+"%";
- h.style.animationDelay=Math.random()*7+"s";
- h.style.fontSize=(15+Math.random()*25)+"px";
- document.body.appendChild(h);
+for (let i = 0; i < 20; i++) {
+  const h = document.createElement("div");
+  h.className = "float";
+  h.textContent = "♥";
+  h.style.left = Math.random() * 100 + "%";
+  h.style.animationDelay = Math.random() * 7 + "s";
+  h.style.fontSize = (15 + Math.random() * 25) + "px";
+  document.body.appendChild(h);
 }
 </script>
+
 </body>
 </html>
